@@ -53,3 +53,19 @@ html[lang=ar] .en{display:none}html[lang=en] .ar{display:none}
 .doc p,.doc li{font-size:15px;color:var(--tx);margin:6px 0}.doc ul{padding-inline-start:22px}
 .doc small{color:var(--mut)}
 .adslot+main,.adslot+.cvwrap{margin-top:12px}
+/* mobile polish */
+html{-webkit-text-size-adjust:100%}
+#lang{min-height:44px;min-width:88px;padding:8px 18px;font-size:15px}
+button,select,input[type=file]::file-selector-button{min-height:44px}
+select{min-height:44px;font-size:16px}
+.back{padding:12px 8px}
+.sitenav a{padding:12px 6px;display:inline-block}
+body>footer{font-size:13.5px}
+.doc small,.adslot .adlbl{font-size:13px}
+.xcard{min-height:64px}
+@media(max-width:520px){
+ body>header{padding:62px 16px 48px}
+ #lang{top:10px}
+ .card{padding:22px 16px}
+ .doc .card{padding:22px 16px}
+}
