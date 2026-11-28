@@ -1,0 +1,38 @@
+خطوات رفع التحديث على GitHub (5 دقايق)
+=====================================
+
+1) افتح: https://github.com/hesho5/pdf-word-tool
+2) من فوق اضغط: Add file  ->  Upload files
+3) فك ضغط الـ zip، وافتح المجلد اللي اسمه pdf-word-tool-update، واسحب الملفات والمجلدات اللي جواه
+   (مهم: متسحبش المجلد نفسه ولا الزيب، عشان ميتعملكش فولدر جديد جوه الريبو).
+   عدد الملفات المطلوب رفعها: 12 ملف
+
+   ملفات جديدة (6):
+   - images-to-pdf.html          صفحة تحويل الصور إلى PDF
+   - merge-pdf.html              صفحة دمج ملفات PDF
+   - split-pdf.html              صفحة تقسيم واستخراج صفحات PDF
+   - js/images2pdf.js            كود صفحة الصور
+   - js/mergepdf.js              كود صفحة الدمج
+   - js/splitpdf.js              كود صفحة التقسيم
+   - lib/pdf-lib.min.js          مكتبة pdf-lib (لازم ترفع جوه فولدر lib)
+
+   ملفات معدلة (5):
+   - index.html                  6 كروت للأدوات
+   - js/common.js                نصوص الأدوات الجديدة عربي/إنجليزي
+   - css/app.css                 تنسيق الصفحات الجديدة + شبكة الكروت
+   - sitemap.xml                 الصفحات الجديدة اتضافت
+   - about.html                  وصف الأدوات الجديدة
+
+   (ملف UPLOAD-STEPS.txt ده مش لازم يترفع)
+
+4) اكتب في Commit message: add merge, split and images-to-PDF tools
+5) اضغط: Commit changes
+6) استنى دقيقة أو دقيقتين، وبعدين افتح:
+   https://hesho5.github.io/pdf-word-tool/merge-pdf.html
+   https://hesho5.github.io/pdf-word-tool/split-pdf.html
+   https://hesho5.github.io/pdf-word-tool/images-to-pdf.html
+
+ملاحظات:
+- لو أي صفحة طلعت بشكل قديم، اعمل تحديث قوي: Ctrl + Shift + R
+- الملفات القديمة بتتبدل بنفس الاسم، ده طبيعي ومقصود.
+- كل الأدوات شغالة جوه المتصفح: مفيش رفع، مفيش سيرفر، مفيش تكلفة.
