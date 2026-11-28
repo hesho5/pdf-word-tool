@@ -93,6 +93,9 @@ async function convert(file,msg){
   const pages=[];let chars=0;
   for(let i=1;i<=Math.min(pdf.numPages,3);i++){const tc=await (await pdf.getPage(i)).getTextContent();chars+=tc.items.map(x=>x.str).join("").trim().length}
   const scanned=chars<30;
+  const mode=(document.getElementById("mode")||{}).value||"layout";
+  if(!scanned&&mode==="layout"){const doc=await layoutDocx(pdf,msg);if(doc)return D.Packer.toBlob(doc)}
+  if(scanned){let n=document.getElementById("scannote");if(!n){n=document.createElement("div");n.id="scannote";n.style.cssText="margin-top:10px;font-size:13px;color:#b45309;background:#fff7ed;border-radius:8px;padding:8px";document.getElementById("msg").after(n)}n.textContent=t("scan_note")}
   if(scanned&&pdf.numPages>MAXOCR)throw new Error(L=="ar"?"الملف الممسوح محدود بـ"+MAXOCR+" صفحة":"Scanned PDFs are limited to "+MAXOCR+" pages");
   for(let i=1;i<=pdf.numPages;i++){const p=await pdf.getPage(i);
     msg(t("page")+" "+i+"/"+pdf.numPages);
