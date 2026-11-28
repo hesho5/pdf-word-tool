@@ -1,0 +1,54 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PDF / Word</title>
+<style>
+body{font-family:system-ui,"Noto Sans Arabic",sans-serif;background:#f4f6fb;margin:0;color:#222}
+header{background:#e5322d;color:#fff;padding:20px;text-align:center;position:relative}
+header a{color:#fff;text-decoration:none}
+#lang{position:absolute;top:14px;inset-inline-end:16px;background:#fff;color:#e5322d;font-weight:600;padding:6px 14px}
+main{max-width:760px;margin:24px auto;padding:0 16px;display:grid;gap:16px;grid-template-columns:1fr 1fr}
+.one{grid-template-columns:1fr;max-width:460px}
+@media(max-width:640px){main{grid-template-columns:1fr}}
+.card{background:#fff;border-radius:12px;padding:24px;box-shadow:0 2px 8px #0001;text-align:center}
+a.card{color:inherit;text-decoration:none}a.card:hover{box-shadow:0 4px 14px #0002}
+.card h2{margin-top:0}
+input[type=file]{margin:12px 0;max-width:100%}
+button{background:#e5322d;color:#fff;border:0;border-radius:8px;padding:10px 24px;font-size:16px;cursor:pointer}
+button:disabled{opacity:.5}
+.msg{margin-top:10px;min-height:20px;font-size:14px}
+.back{display:block;text-align:center;margin-top:8px}
+footer{text-align:center;font-size:13px;color:#666;padding:16px}
+</style></head><body>
+<header><button id="lang" type="button"></button><h1><a href="/" data-t="title"></a></h1><p data-t="{{ sub }}"></p></header>
+{% block body %}{% endblock %}
+<footer data-t="foot"></footer>
+<script>
+const T={
+ar:{title:"محول الملفات المجاني",sub_home:"اختر نوع التحويل",sub_p2w:"تحويل PDF إلى Word",sub_w2p:"تحويل Word إلى PDF",
+ h_p2w:"PDF ← Word",h_w2p:"Word ← PDF",d_p2w:"حوّل ملف PDF إلى مستند Word قابل للتعديل (يدعم الممسوح ضوئيا بالـOCR)",
+ d_w2p:"حوّل ملف Word إلى PDF",b_p2w:"حوّل إلى Word",b_w2p:"حوّل إلى PDF",back:"→ الرئيسية",
+ busy:"جاري التحويل...",done:"تم! بدأ التحميل.",err:"خطأ: ",conn:"خطأ في الاتصال",other:"English",
+ foot:"الملفات بتتحذف من السيرفر فور التحويل. الحد الأقصى 20 ميجا. الجداول والتصميمات المعقدة ممكن تحتاج تعديل يدوي. الأرقام في الملفات الممسوحة ضوئيا قد تحتاج مراجعة."},
+en:{title:"Free File Converter",sub_home:"Choose a conversion",sub_p2w:"Convert PDF to Word",sub_w2p:"Convert Word to PDF",
+ h_p2w:"PDF → Word",h_w2p:"Word → PDF",d_p2w:"Turn a PDF into an editable Word document (scanned PDFs supported via OCR)",
+ d_w2p:"Turn a Word file into a PDF",b_p2w:"Convert to Word",b_w2p:"Convert to PDF",back:"← Home",
+ busy:"Converting...",done:"Done! Download started.",err:"Error: ",conn:"Connection error",other:"العربية",
+ foot:"Files are deleted from the server right after conversion. Max 20 MB. Complex tables and layouts may need manual cleanup. Numbers in scanned files may need checking."}};
+let L=new URLSearchParams(location.search).get("lang")||localStorage.lang||"ar";if(!T[L])L="ar";
+function apply(){localStorage.lang=L;document.documentElement.lang=L;document.documentElement.dir=L=="ar"?"rtl":"ltr";
+ document.querySelectorAll("[data-t]").forEach(e=>e.textContent=T[L][e.dataset.t]||"");
+ document.getElementById("lang").textContent=T[L].other;
+ document.querySelectorAll("a[data-keep]").forEach(a=>a.href=a.dataset.keep)}
+document.getElementById("lang").onclick=()=>{L=L=="ar"?"en":"ar";apply()};apply();
+document.querySelectorAll("form").forEach(f=>f.onsubmit=async e=>{
+ e.preventDefault();const m=f.querySelector(".msg"),b=f.querySelector("button");
+ const fd=new FormData();fd.append("file",f.querySelector("input").files[0]);
+ b.disabled=true;m.textContent=T[L].busy;
+ try{const r=await fetch("/convert/"+f.dataset.kind,{method:"POST",body:fd});
+  if(!r.ok){let j={};try{j=await r.json()}catch(_){}m.textContent=T[L].err+(j.error||r.status);}
+  else{const bl=await r.blob();const cd=r.headers.get("content-disposition")||"";
+   const nm=(cd.match(/filename\*?=(?:UTF-8'')?"?([^";]+)/)||[])[1];
+   const a=document.createElement("a");a.href=URL.createObjectURL(bl);a.download=nm?decodeURIComponent(nm):"converted";a.click();m.textContent=T[L].done;}
+ }catch(x){m.textContent=T[L].conn}
+ b.disabled=false;});
+</script></body></html>
