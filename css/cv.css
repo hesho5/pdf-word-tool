@@ -80,3 +80,12 @@
 .cvform input,.cvform textarea,.cvform select{font-size:16px;padding:10px;min-height:44px}
 .cvform button,.tools button{padding:10px 14px;font-size:14px;min-height:44px}
 @media(max-width:900px){.cvwrap{margin-top:-30px;padding:0 10px}.cvform{max-width:100%}}
+
+/* modern layer */
+.cvform{border-radius:20px;box-shadow:var(--sh)}
+.cvform h3{font-weight:800}
+.cvform button,.tools button{border-radius:12px}
+.tpls button{box-shadow:none;background:var(--soft);color:var(--p-d)}
+.tpls button.on{background:linear-gradient(135deg,var(--p),var(--p2));color:#fff;box-shadow:0 4px 12px color-mix(in srgb,var(--p) 35%,transparent)}
+.cvform details.sec{border-radius:14px}
+.stage{border-radius:20px}

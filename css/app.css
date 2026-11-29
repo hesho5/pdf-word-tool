@@ -192,3 +192,82 @@ html[data-theme=dark] input,html[data-theme=dark] textarea,html[data-theme=dark]
 main.tools{max-width:900px}
 @media(max-width:760px){main.tools{grid-template-columns:repeat(2,1fr);gap:12px}main.tools a.card{padding:16px 10px;display:flex;flex-direction:column;align-items:center}main.tools a.card h2{font-size:16px;margin:4px 0}main.tools a.card p{font-size:12.5px;line-height:1.45;margin:0}main.tools a.card .ic{width:48px;height:48px;margin-bottom:8px}}
 @media(min-width:1000px){main.tools{max-width:1000px;grid-template-columns:repeat(4,1fr)}}
+
+/* ===== Modern unified UI layer (v20261129c) ===== */
+:root{--r:20px;--sh:0 1px 2px #1e1b3a0d,0 8px 24px #3730a31a;--sh2:0 2px 4px #1e1b3a12,0 16px 36px #3730a33a;--ease:cubic-bezier(.2,.7,.3,1)}
+html[data-theme=dark]{--sh:0 1px 2px #0006,0 8px 24px #0006;--sh2:0 2px 4px #0008,0 16px 36px #000a}
+body{font-size:16px;-webkit-font-smoothing:antialiased;letter-spacing:0}
+body>header{padding:36px 20px 64px;border-radius:0 0 32px 32px;box-shadow:0 10px 30px #3730a333;background:linear-gradient(135deg,var(--p) 0%,var(--p2) 100%);overflow:hidden}
+body>header::before{content:"";position:absolute;inset:0;background:radial-gradient(520px 220px at 85% -20%,#ffffff2e,transparent 70%),radial-gradient(380px 200px at 0% 120%,#ffffff1f,transparent 70%);pointer-events:none}
+body>header>*{position:relative}
+body>header h1{font-size:clamp(24px,5vw,32px);font-weight:800;letter-spacing:.3px}
+body>header h1 a::before{content:"";display:inline-block;width:.95em;height:.95em;margin-inline-end:.4em;vertical-align:-.1em;background:#fff;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21v-8'/%3E%3Cpath d='M12 13c0-4 3-7 8-7 0 5-3 8-8 7z'/%3E%3Cpath d='M12 15c0-3-2-5-6-5 0 4 2 6 6 5z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 21v-8'/%3E%3Cpath d='M12 13c0-4 3-7 8-7 0 5-3 8-8 7z'/%3E%3Cpath d='M12 15c0-3-2-5-6-5 0 4 2 6 6 5z'/%3E%3C/svg%3E") center/contain no-repeat}
+body>header p{font-size:15px;opacity:.92}
+#lang{border-radius:999px;transition:background .2s var(--ease),transform .1s}
+#lang:active{transform:scale(.96)}
+main{margin-top:-38px}
+main.tool{max-width:600px}
+.card{border-radius:var(--r);box-shadow:var(--sh);padding:26px 22px}
+.card h2{font-size:20px;font-weight:800;letter-spacing:.2px;margin-bottom:14px}
+a.card{transition:transform .25s var(--ease),box-shadow .25s var(--ease),border-color .25s}
+a.card:hover{transform:translateY(-4px);box-shadow:var(--sh2);border-color:var(--bord)}
+a.card:active{transform:translateY(-1px) scale(.99)}
+a.card .ic{width:60px;height:60px;border-radius:18px;background:linear-gradient(135deg,var(--soft),var(--soft3));color:var(--lk);box-shadow:inset 0 0 0 1px var(--line);transition:transform .25s var(--ease)}
+a.card:hover .ic{transform:scale(1.07) rotate(-3deg)}
+a.card h2{font-size:18px;margin-bottom:6px}
+a.card p{line-height:1.5}
+/* controls */
+select,.i2p .nameline input,.i2p .rangeline input,.cvform input,.cvform textarea,.cvform select{border-radius:12px;border:1px solid var(--line);background:var(--inp);min-height:46px;font-size:15px;color:var(--tx);transition:border-color .15s,box-shadow .15s}
+select:focus,input[type=text]:focus,input:focus,textarea:focus{outline:0;border-color:var(--p);box-shadow:0 0 0 3px color-mix(in srgb,var(--p) 25%,transparent)}
+select{padding:10px 12px}
+button{border-radius:12px;min-height:46px;padding:11px 26px;font-size:16px;font-weight:700;background:linear-gradient(135deg,var(--p),var(--p2));box-shadow:0 4px 12px color-mix(in srgb,var(--p) 35%,transparent);transition:transform .12s var(--ease),box-shadow .2s,filter .2s,background .2s}
+button:hover{background:linear-gradient(135deg,var(--p-h),var(--p2));filter:brightness(1.06)}
+button:active{transform:scale(.97);box-shadow:0 2px 6px color-mix(in srgb,var(--p) 30%,transparent)}
+button.alt{background:var(--soft);color:var(--p-d);box-shadow:none;filter:none}
+button.alt:hover{background:var(--soft3);filter:none}
+button:disabled{opacity:.5;box-shadow:none;transform:none}
+button:focus-visible,.drop:focus-visible,a:focus-visible{outline:3px solid color-mix(in srgb,var(--p) 45%,transparent);outline-offset:2px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:14px 0 4px}
+.actions button{margin:0;flex:0 1 auto}
+.i2p .opts{gap:12px;margin:6px 0 14px}
+.i2p .opts.o1{grid-template-columns:1fr}
+.i2p .opts label{font-size:13px;font-weight:600;color:var(--mut);margin-bottom:5px}
+.i2p .opts select{min-height:46px;font-size:15px;padding:10px 12px}
+.i2p .nameline,.i2p .rangeline{margin:6px 0 14px}
+.i2p .nameline input,.i2p .rangeline input{padding:10px 14px}
+.i2p .cnt{font-size:13px;color:var(--mut);margin:2px 0 12px;min-height:0}
+.i2p .cnt:empty{display:none}
+.i2p .msg{margin-top:12px;font-size:14px;font-weight:600;color:var(--p-d);min-height:0}
+.i2p .msg:empty{display:none}
+.i2p .hint{font-size:12.5px;line-height:1.6;color:var(--mut);margin:14px 0 0;padding-top:12px;border-top:1px dashed var(--line);text-align:start}
+/* drop zone */
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;clip:rect(0 0 0 0);pointer-events:none;margin:0;padding:0;border:0}
+.i2p .drop{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:26px 16px 22px;margin:2px 0 14px;border:2px dashed var(--bord);border-radius:18px;background:linear-gradient(180deg,var(--soft2),var(--soft));cursor:pointer;text-align:center;transition:border-color .2s,background .2s,transform .2s var(--ease)}
+.i2p .drop::before{content:"";width:46px;height:46px;margin-bottom:6px;background:var(--lk);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5'/%3E%3Cpath d='M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 16V4m0 0L7.5 8.5M12 4l4.5 4.5'/%3E%3Cpath d='M4 15v3a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-3'/%3E%3C/svg%3E") center/contain no-repeat;transition:transform .25s var(--ease)}
+.i2p .drop:hover,.i2p .drop.over{border-color:var(--p);background:linear-gradient(180deg,var(--soft),var(--soft3))}
+.i2p .drop:hover::before,.i2p .drop.over::before{transform:translateY(-3px)}
+.i2p .drop.over{transform:scale(1.01)}
+.i2p .drop b{font-size:15.5px;color:var(--p-d);margin:0}
+.i2p .drop span{font-size:12.5px;color:var(--mut)}
+/* results, notes */
+.i2p .warn{border-radius:12px;background:var(--soft);border:1px solid var(--bord)}
+.cres .cc{border-radius:14px;background:var(--soft2)}
+.cres .cfile{border-radius:14px}
+/* floating buttons: tabs on the edge, content gutter on phones */
+.homebtn,#thm{box-shadow:0 4px 14px #1e1b3a55;transition:transform .2s var(--ease),background .2s}
+.homebtn:active,#thm:active{transform:scale(.94)}
+@media(max-width:520px){
+ main{padding-inline-start:44px;padding-inline-end:16px}
+ main.tools{padding-inline-start:44px}
+ .cvwrap{padding-inline-start:44px!important}
+ body>footer{padding-inline-start:44px}
+ .homebtn{inset-inline-start:0;width:36px;height:46px;margin-top:-26px;border-radius:0 23px 23px 0!important;border-inline-start:0;padding:0}
+ html[dir=rtl] .homebtn{border-radius:23px 0 0 23px!important}
+ .homebtn svg{width:22px;height:22px;flex-basis:22px}
+ #thm{inset-inline-start:0;width:36px;height:46px;margin:30px 0 0;border-radius:0 23px 23px 0;border-inline-start:0}
+ html[dir=rtl] #thm{border-radius:23px 0 0 23px}
+ #thm svg{width:22px;height:22px}
+ #thmp,#navp{inset-inline-start:44px}
+ .card{padding:22px 16px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
