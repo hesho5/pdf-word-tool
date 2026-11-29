@@ -133,3 +133,8 @@ main.wide{max-width:780px}
  .i2p .pages{grid-template-columns:repeat(auto-fill,minmax(78px,1fr))}
  .i2p .frow .fm{display:none}
 }
+
+.homebtn{position:fixed;top:50%;inset-inline-start:0;transform:translateY(-50%);z-index:2147483647;display:inline-flex;align-items:center;gap:5px;background:var(--p);color:#fff!important;font-weight:700;font-size:14px;padding:10px 12px;min-height:44px;border-radius:0 999px 999px 0;box-shadow:0 2px 10px #1e1b3a55;text-decoration:none;border:2px solid #fff;border-inline-start:0}
+html[dir=rtl] .homebtn{border-radius:999px 0 0 999px}
+.homebtn:hover{background:var(--p-d)}
+@media(max-width:520px){.homebtn{font-size:0;padding:0;width:40px;min-height:44px;justify-content:center;opacity:.95}.homebtn::before{content:"\1F3E0";font-size:20px;line-height:1}}
